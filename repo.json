@@ -15,12 +15,12 @@
   {
    "id": "com.port.batteryface",
    "name": "BatteryBuddy (inverted)",
-   "version": "0.2",
+   "version": "0.3",
    "author": "skylo; recolor by port. GPL-3.0, orig. Alexandra (Traurige) & Neil Sardesai",
    "description": "Recolored BatteryBuddy: bright battery, gray face (inverted). Face gray + background brightness are live sliders. Turn OFF skylo's original BatteryBuddy so only one draws.",
    "section": "Appearance",
-   "file": "packages/com.port.batteryface-0.2.json",
-   "sha256": "7f0303421467b6738d3047b6bb74bfe6a8948b0fe799b6021705bd4027a10786"
+   "file": "packages/com.port.batteryface-0.3.json",
+   "sha256": "0f25c8d138a2c0a94638b8ebff081420826cb2a92858cd0fb66c75508403c875"
   },
   {
    "id": "com.port.dock",
