@@ -26,12 +26,12 @@
   {
    "id": "com.port.iconround",
    "name": "IconRound",
-   "version": "1.0",
+   "version": "1.1",
    "author": "you",
-   "description": "Custom home-screen icon corner radius (0 = square).",
+   "description": "Custom home-screen icon corner radius (0 = square). Hook-free, layer-based.",
    "section": "Home Screen",
-   "file": "packages/com.port.iconround-1.0.json",
-   "sha256": "7bcef70af38f96ddedd624e1b0355f555016dba59bba624ef2d423be9898292a"
+   "file": "packages/com.port.iconround-1.1.json",
+   "sha256": "2672f53a3668afd0cbf49831b9a4c359f6abf08f98818fc50b3688681be65e01"
   }
  ]
 }
