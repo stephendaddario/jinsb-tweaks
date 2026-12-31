@@ -1,0 +1,37 @@
+{
+ "id": "com.port.x120",
+ "name": "X 120Hz",
+ "version": "1.3",
+ "author": "port",
+ "description": "Force ProMotion 120Hz inside X (Twitter). Runs in the app, not SpringBoard.",
+ "section": "Display",
+ "app": "com.atebits.Tweetie2",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hz",
+   "title": "Target Hz",
+   "kind": "slider",
+   "default": 120,
+   "min": 60,
+   "max": 120,
+   "step": 10
+  },
+  {
+   "key": "hud",
+   "title": "Show FPS counter (scroll to test)",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "App-scoped: runs inside X, so a bad hook can only hang X - never resprings your device. Experimental: lifts the per-app 60Hz clamp and raises frame-rate requests to the target."
+  }
+ ],
+ "script": "// X 120Hz - app-scoped ProMotion unlock, runs inside X (com.atebits.Tweetie2).\nfunction on() { return !!pref(\"enabled\"); }\nfunction hz() { const v = Number(pref(\"hz\")); return v >= 60 && v <= 120 ? v : 120; }\nfunction showHud() { return !!pref(\"hud\"); }\n\n// ---- 1) lift the per-app 60fps clamp + raise display-link requests ----\nhook(\"NSBundle\", \"objectForInfoDictionaryKey:\", (self, orig, key) => {\n  try { if (on() && String(key) === \"CADisableMinimumFrameDurationOnPhone\") return 1; } catch (e) {}\n  return orig(key);\n});\nhook(\"CADisplayLink\", \"setPreferredFrameRateRange:\", (self, orig, range) => {\n  if (!on()) return orig(range);\n  const h = hz(); orig([h, h, h]);\n});\nhook(\"CADisplayLink\", \"setPreferredFramesPerSecond:\", (self, orig, fps) => {\n  if (!on()) return orig(fps);\n  orig(hz());\n});\n// layer-level range requests (e.g. a scroll view asking for a 90fps ceiling)\nhook(\"CALayer\", \"setPreferredFrameRateRange:\", (self, orig, range) => {\n  if (!on()) return orig(range);\n  const h = hz(); orig([h, h, h]);\n});\n\n// ---- 2) on-screen FPS counter (hard proof) ----\n// setContentOffset: fires once per rendered frame while a scroll view moves,\n// so counting calls per second = the achieved scroll frame rate.\nlet frames = 0, t0 = Date.now(), label = null;\n\nhook(\"UIScrollView\", \"setContentOffset:\", (self, orig, off) => {\n  orig(off);\n  if (on() && showHud()) frames++;\n});\n\nfunction topWindow() {\n  const ws = views(\"UIWindow\");\n  if (!ws || !ws.length) return null;\n  for (const w of ws) { try { if (w.isKeyWindow()) return w; } catch (e) {} }\n  return ws[ws.length - 1];\n}\n\nfunction ensureLabel() {\n  if (label) return label;\n  const win = topWindow(); if (!win) return null;\n  label = cls(\"UILabel\").alloc().init();\n  label.setTextColor_(cls(\"UIColor\").greenColor());\n  label.setBackgroundColor_(cls(\"UIColor\").call(\"colorWithWhite:alpha:\", 0, 0.65));\n  label.setTextAlignment_(1);\n  label.setFrame_([14, 64, 140, 24]);\n  try { label.layer().setCornerRadius_(6); label.layer().setZPosition_(1e7); } catch (e) {}\n  label.setText_(\" X: measuring \");\n  win.addSubview_(label);\n  return label;\n}\n\nevery(0.5, () => {\n  if (!on() || !showHud()) { if (label) label.setHidden_(true); return; }\n  const l = ensureLabel(); if (!l) return;\n  l.setHidden_(false);\n  const now = Date.now(), dt = (now - t0) / 1000;\n  const fps = dt > 0 ? Math.round(frames / dt) : 0;\n  frames = 0; t0 = now;\n  l.setText_(fps > 0 ? (\" X: \" + fps + \" fps \") : \" X: scroll to test \");\n  try { const sv = l.superview(); if (sv) sv.bringSubviewToFront_(l); } catch (e) {}\n});\n\nlog(\"X120 armed at \" + hz() + \"Hz (hud \" + (showHud() ? \"on\" : \"off\") + \")\");\n"
+}
