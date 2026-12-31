@@ -10,7 +10,8 @@
    "description": "Live SpringBoard app open/close animation speed. 1.00 = stock.",
    "section": "Animations",
    "file": "packages/com.port.fluidity-1.0.json",
-   "sha256": "98c097e1455c10204d3e1f49a0c1e933f12731f0d911bd1d8c1d770b988b019c"
+   "sha256": "98c097e1455c10204d3e1f49a0c1e933f12731f0d911bd1d8c1d770b988b019c",
+   "icon": "icons/com.port.fluidity.png"
   },
   {
    "id": "com.port.force120",
@@ -21,7 +22,8 @@
    "section": "Display",
    "only": "bar",
    "file": "packages/com.port.force120-1.0.json",
-   "sha256": "aa06362d35e4b999cac83085d2862083bb30be02e447bb592916e9f054e4e37b"
+   "sha256": "aa06362d35e4b999cac83085d2862083bb30be02e447bb592916e9f054e4e37b",
+   "icon": "icons/com.port.force120.png"
   },
   {
    "id": "com.port.iconround",
@@ -31,7 +33,9 @@
    "description": "Custom home-screen icon corner radius (0 = square). Hook-free, layer-based.",
    "section": "Home Screen",
    "file": "packages/com.port.iconround-1.1.json",
-   "sha256": "2672f53a3668afd0cbf49831b9a4c359f6abf08f98818fc50b3688681be65e01"
+   "sha256": "2672f53a3668afd0cbf49831b9a4c359f6abf08f98818fc50b3688681be65e01",
+   "icon": "icons/com.port.iconround.png"
   }
- ]
+ ],
+ "icon": "icon.png"
 }
