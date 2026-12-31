@@ -5,12 +5,12 @@
   {
    "id": "com.port.atriadock",
    "name": "Atria Dock (no editor)",
-   "version": "1.0",
+   "version": "1.2",
    "author": "port",
    "description": "Set Atria's dock (columns, icon size, spacing, padding) from here instead of Atria's crash-prone editor. Turn Apply on, set values, re-inject.",
    "section": "Dock",
-   "file": "packages/com.port.atriadock-1.0.json",
-   "sha256": "072a65c9da38dfc991e5dd4de13eb070970eb462a7273c3749f0abea37f46311"
+   "file": "packages/com.port.atriadock-1.2.json",
+   "sha256": "c8964d895d7b01fbf5c728665a5b11878c6c433d30f040b0434855344fcf577b"
   },
   {
    "id": "com.port.batteryface",

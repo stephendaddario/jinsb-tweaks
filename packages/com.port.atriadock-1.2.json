@@ -1,7 +1,7 @@
 {
  "id": "com.port.atriadock",
  "name": "Atria Dock (no editor)",
- "version": "1.0",
+ "version": "1.2",
  "author": "port",
  "description": "Set Atria's dock (columns, icon size, spacing, padding) from here instead of Atria's crash-prone editor. Turn Apply on, set values, re-inject.",
  "section": "Dock",
@@ -32,20 +32,20 @@
   },
   {
    "key": "spacingX",
-   "title": "Spacing horizontal",
+   "title": "Spacing horizontal (iOS 13 only - use padding on 27)",
    "kind": "slider",
    "default": 0,
-   "min": -30,
-   "max": 30,
+   "min": -60,
+   "max": 60,
    "step": 1
   },
   {
    "key": "spacingY",
-   "title": "Spacing vertical",
+   "title": "Spacing vertical (iOS 13 only)",
    "kind": "slider",
    "default": 0,
-   "min": -30,
-   "max": 30,
+   "min": -60,
+   "max": 60,
    "step": 1
   },
   {
@@ -53,8 +53,8 @@
    "title": "Padding top",
    "kind": "slider",
    "default": 0,
-   "min": -40,
-   "max": 40,
+   "min": -60,
+   "max": 60,
    "step": 1
   },
   {
@@ -62,31 +62,31 @@
    "title": "Padding bottom",
    "kind": "slider",
    "default": 0,
-   "min": -40,
-   "max": 40,
+   "min": -60,
+   "max": 60,
    "step": 1
   },
   {
    "key": "insetLeft",
-   "title": "Padding left",
+   "title": "Padding left (spreads icons on iOS 27)",
    "kind": "slider",
    "default": 0,
-   "min": -40,
-   "max": 40,
+   "min": -60,
+   "max": 60,
    "step": 1
   },
   {
    "key": "insetRight",
-   "title": "Padding right",
+   "title": "Padding right (spreads icons on iOS 27)",
    "kind": "slider",
    "default": 0,
-   "min": -40,
-   "max": 40,
+   "min": -60,
+   "max": 60,
    "step": 1
   },
   {
    "kind": "note",
-   "title": "Writes into Atria's own dock settings (me.lau.AtriaPrefs) so you never open Atria's editor. Turn Apply ON, set the sliders, then RE-INJECT - Atria reads its settings once per inject. Leave Apply OFF to keep whatever Atria already has. Pair with Dock Capacity for the 5th icon."
+   "title": "Set Atria's dock without its crashing editor. columns=5 + Dock Capacity gives the 5th icon; to SPREAD the icons on iOS 27 use Padding left/right (negative = wider), not Spacing horizontal (Atria ignores spacing on iOS 14+). Apply ON, then re-inject twice so Atria re-reads. Ranges go to +/-60."
   }
  ],
  "script": "// Atria Dock (no editor) - write Atria's dock settings straight into its store,\n// so the dock can be tuned from jinsb instead of Atria's editor (which segfaults on iOS 27).\n// Atria reads me.lau.AtriaPrefs once per inject, so values take effect on the NEXT inject.\n\nfunction num(k) { const v = Number(pref(k)); return isNaN(v) ? 0 : v; }\n\nfunction applyToAtria() {\n  if (!pref(\"enabled\")) return;\n  try {\n    const d = cls(\"NSUserDefaults\").alloc().initWithSuiteName_(\"me.lau.AtriaPrefs\");\n    if (!d) { log(\"AtriaDock: no prefs suite\"); return; }\n    d.setObject_forKey_(num(\"columns\"),     \"dock_columns\");\n    d.setObject_forKey_(num(\"iconScale\"),   \"dock_iconScale\");\n    d.setObject_forKey_(num(\"spacingX\"),    \"dock_spacing_x\");\n    d.setObject_forKey_(num(\"spacingY\"),    \"dock_spacing_y\");\n    d.setObject_forKey_(num(\"insetTop\"),    \"dock_inset_top\");\n    d.setObject_forKey_(num(\"insetBottom\"), \"dock_inset_bottom\");\n    d.setObject_forKey_(num(\"insetLeft\"),   \"dock_inset_left\");\n    d.setObject_forKey_(num(\"insetRight\"),  \"dock_inset_right\");\n    try { d.synchronize(); } catch (e) {}\n    log(\"AtriaDock: wrote dock settings (cols=\" + num(\"columns\") + \", scale=\" + num(\"iconScale\") + \") - re-inject to apply\");\n  } catch (e) {\n    log(\"AtriaDock error: \" + e);\n  }\n}\n\napplyToAtria();\nonPrefs(applyToAtria);\n"
