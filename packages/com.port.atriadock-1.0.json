@@ -1,0 +1,93 @@
+{
+ "id": "com.port.atriadock",
+ "name": "Atria Dock (no editor)",
+ "version": "1.0",
+ "author": "port",
+ "description": "Set Atria's dock (columns, icon size, spacing, padding) from here instead of Atria's crash-prone editor. Turn Apply on, set values, re-inject.",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Apply to Atria's dock",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "columns",
+   "title": "Dock columns",
+   "kind": "slider",
+   "default": 5,
+   "min": 4,
+   "max": 6,
+   "step": 1
+  },
+  {
+   "key": "iconScale",
+   "title": "Icon size",
+   "kind": "slider",
+   "default": 1.0,
+   "min": 0.5,
+   "max": 1.5,
+   "step": 0.05
+  },
+  {
+   "key": "spacingX",
+   "title": "Spacing horizontal",
+   "kind": "slider",
+   "default": 0,
+   "min": -30,
+   "max": 30,
+   "step": 1
+  },
+  {
+   "key": "spacingY",
+   "title": "Spacing vertical",
+   "kind": "slider",
+   "default": 0,
+   "min": -30,
+   "max": 30,
+   "step": 1
+  },
+  {
+   "key": "insetTop",
+   "title": "Padding top",
+   "kind": "slider",
+   "default": 0,
+   "min": -40,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "insetBottom",
+   "title": "Padding bottom",
+   "kind": "slider",
+   "default": 0,
+   "min": -40,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "insetLeft",
+   "title": "Padding left",
+   "kind": "slider",
+   "default": 0,
+   "min": -40,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "key": "insetRight",
+   "title": "Padding right",
+   "kind": "slider",
+   "default": 0,
+   "min": -40,
+   "max": 40,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "Writes into Atria's own dock settings (me.lau.AtriaPrefs) so you never open Atria's editor. Turn Apply ON, set the sliders, then RE-INJECT - Atria reads its settings once per inject. Leave Apply OFF to keep whatever Atria already has. Pair with Dock Capacity for the 5th icon."
+  }
+ ],
+ "script": "// Atria Dock (no editor) - write Atria's dock settings straight into its store,\n// so the dock can be tuned from jinsb instead of Atria's editor (which segfaults on iOS 27).\n// Atria reads me.lau.AtriaPrefs once per inject, so values take effect on the NEXT inject.\n\nfunction num(k) { const v = Number(pref(k)); return isNaN(v) ? 0 : v; }\n\nfunction applyToAtria() {\n  if (!pref(\"enabled\")) return;\n  try {\n    const d = cls(\"NSUserDefaults\").alloc().initWithSuiteName_(\"me.lau.AtriaPrefs\");\n    if (!d) { log(\"AtriaDock: no prefs suite\"); return; }\n    d.setObject_forKey_(num(\"columns\"),     \"dock_columns\");\n    d.setObject_forKey_(num(\"iconScale\"),   \"dock_iconScale\");\n    d.setObject_forKey_(num(\"spacingX\"),    \"dock_spacing_x\");\n    d.setObject_forKey_(num(\"spacingY\"),    \"dock_spacing_y\");\n    d.setObject_forKey_(num(\"insetTop\"),    \"dock_inset_top\");\n    d.setObject_forKey_(num(\"insetBottom\"), \"dock_inset_bottom\");\n    d.setObject_forKey_(num(\"insetLeft\"),   \"dock_inset_left\");\n    d.setObject_forKey_(num(\"insetRight\"),  \"dock_inset_right\");\n    try { d.synchronize(); } catch (e) {}\n    log(\"AtriaDock: wrote dock settings (cols=\" + num(\"columns\") + \", scale=\" + num(\"iconScale\") + \") - re-inject to apply\");\n  } catch (e) {\n    log(\"AtriaDock error: \" + e);\n  }\n}\n\napplyToAtria();\nonPrefs(applyToAtria);\n"
+}

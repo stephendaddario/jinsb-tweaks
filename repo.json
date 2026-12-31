@@ -3,6 +3,16 @@
  "description": "Private jinsb tweaks.",
  "packages": [
   {
+   "id": "com.port.atriadock",
+   "name": "Atria Dock (no editor)",
+   "version": "1.0",
+   "author": "port",
+   "description": "Set Atria's dock (columns, icon size, spacing, padding) from here instead of Atria's crash-prone editor. Turn Apply on, set values, re-inject.",
+   "section": "Dock",
+   "file": "packages/com.port.atriadock-1.0.json",
+   "sha256": "072a65c9da38dfc991e5dd4de13eb070970eb462a7273c3749f0abea37f46311"
+  },
+  {
    "id": "com.port.dock",
    "name": "Dock Capacity",
    "version": "1.1",
