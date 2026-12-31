@@ -1,0 +1,39 @@
+{
+ "id": "com.port.dockcols",
+ "name": "Dock Columns (no Atria, beta)",
+ "version": "0.7",
+ "author": "port",
+ "description": "Set the dock column count (no Atria). iOS 26/27.",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "columns",
+   "title": "Dock columns",
+   "kind": "slider",
+   "default": 5,
+   "min": 4,
+   "max": 7,
+   "step": 1
+  },
+  {
+   "key": "sideMargin",
+   "title": "Side margin (lower = icons spread wider / bigger gaps)",
+   "kind": "slider",
+   "default": 37,
+   "min": 0,
+   "max": 80,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "No hooks. Replaces Dock Capacity: turn that one off. Sliders and the switch work live. Lower the side margin to spread the icons apart. Before switching off, take the extra icon out of the dock: four columns cannot show five."
+  }
+ ],
+ "script": "// Dock Columns v0.7 - more icons in the dock, with NO hooks.\n// Every hooked call is answered by another process, and SpringBoard asks for icon layouts thousands of\n// times, so 0.4-0.6 (which hooked the layout provider) slowed the whole phone, even when switched off.\n// Like jinsb's built-in Dock5, this changes the two values that say \"four\", in place, and asks for one layout:\n//   the dock layout's grid configuration (columns, side insets) and the dock model's grid size (capacity).\n// The dock view is searched for once and kept; every 5 s a few cheap reads check that the values still stand.\nconst STOCK_COLS = 4, STOCK_SIDE = 112 / 3;\nlet active = true, dock = null, searched = 0, said = 0;\nconst on = () => active && !!pref(\"enabled\");\nconst cols = () => { const v = Math.round(Number(pref(\"columns\"))); return v >= 4 && v <= 7 ? v : 5; };\nconst margin = () => { const v = Number(pref(\"sideMargin\")); return v >= 0 && v <= 80 ? v : 37; };\nconst say = (...a) => { if (said++ < 20) log(...a); };\n\nfunction findDock() {\n  if (dock) { try { if (dock.window()) return dock; } catch (e) {} dock = null; }\n  if (Date.now() - searched < 30000) return null;       // a search walks every view: never more than one in 30 s\n  searched = Date.now();\n  for (const v of views(\"SBDockIconListView\"))\n    if (String(v.iconLocation()) === \"SBIconLocationDock\" && v.window()) { dock = v; break; }\n  return dock;\n}\nfunction setConfig(list, c, side) {                     // true if something had to change\n  const cfg = list.layout().layoutConfiguration();\n  const now = Number(cfg.numberOfPortraitColumns()), ins = cfg.portraitLayoutInsets();\n  if (now === c && Math.abs(ins[1] - side) < 0.5 && Math.abs(ins[3] - side) < 0.5) return false;\n  cfg.setNumberOfPortraitColumns_(c);\n  cfg.setPortraitLayoutInsets_([ins[0], side, ins[2], side]);\n  return true;\n}\nfunction setCapacity(list, c) {                         // only ever raised: lowering it could push an icon out of the dock\n  const model = list.model(), g = model.gridSize();\n  if (!g || g[1] !== 1 || g[0] >= c) return false;\n  model.setGridSize_([c, 1]);\n  const after = model.gridSize();\n  say(\"dock capacity \" + g[0] + \" -> \" + (after ? after[0] : \"?\"));\n  return !!after && after[0] === c;\n}\nfunction apply() {\n  try {\n    const want = on(); if (!want && !dock) return;\n    const list = findDock(); if (!list) return;\n    const c = want ? cols() : STOCK_COLS, side = want ? margin() : STOCK_SIDE;\n    let changed = false;\n    if (want) { try { changed = setCapacity(list, c); } catch (e) { say(\"capacity: \" + e); } }\n    if (setConfig(list, c, side)) changed = true;\n    if (!changed) return;\n    list.setIconsNeedLayout(); list.layoutIconsNow();\n    if (setConfig(list, c, side)) { list.setIconsNeedLayout(); list.layoutIconsNow(); }   // another tweak (Atria) put its own value back\n    say(\"dock set to \" + c + \" columns, side margin \" + side.toFixed(0));\n  } catch (e) { say(\"dock: \" + e); dock = null; }\n}\napply();\nonPrefs(apply);                                         // the sliders work live\nonSwitch(state => { active = state; apply(); });        // off = stock columns at once, no re-inject\nevery(5, apply);\nlog(\"Dock Columns v0.7 ready (no hooks), target \" + cols());\n"
+}

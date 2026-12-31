@@ -35,12 +35,12 @@
   {
    "id": "com.port.dockcols",
    "name": "Dock Columns (no Atria, beta)",
-   "version": "0.6",
+   "version": "0.7",
    "author": "port",
    "description": "Set the dock column count (no Atria). iOS 26/27.",
    "section": "Dock",
-   "file": "packages/com.port.dockcols-0.6.json",
-   "sha256": "bae69badcc7de691467f38bdf1ee1b9a67886814f5fa2bdd3ec5119a05c533d4"
+   "file": "packages/com.port.dockcols-0.7.json",
+   "sha256": "5e126ffc39f3ccd22e29607ae56028ff5d6119e0755e5f70d315736fe1ea6aab"
   },
   {
    "id": "com.port.fluidity",
@@ -68,12 +68,12 @@
   {
    "id": "com.port.iconround",
    "name": "IconRound",
-   "version": "1.1",
+   "version": "1.2",
    "author": "you",
    "description": "Custom home-screen icon corner radius (0 = square). Hook-free, layer-based.",
    "section": "Home Screen",
-   "file": "packages/com.port.iconround-1.1.json",
-   "sha256": "2672f53a3668afd0cbf49831b9a4c359f6abf08f98818fc50b3688681be65e01",
+   "file": "packages/com.port.iconround-1.2.json",
+   "sha256": "0df9bb89e33f9a90415f6c422fb39c0564cd6ae12d0e2279b1a6c2c5a54f7d25",
    "icon": "icons/com.port.iconround.png"
   },
   {
