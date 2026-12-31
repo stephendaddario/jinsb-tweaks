@@ -33,6 +33,16 @@
    "sha256": "bf1ae802e0fc9cf5fe635edadad4552a43913e199c9626d7df8a0bd6d1290acd"
   },
   {
+   "id": "com.johndie.faceskip",
+   "name": "FaceSkip",
+   "version": "1.0.1",
+   "author": "Jond_ie; slower-than-stock range by port",
+   "description": "Face ID opens the phone without a swipe. Animation speed now goes below 1 (slower than stock).",
+   "section": "Lock Screen",
+   "file": "packages/com.johndie.faceskip-1.0.1.json",
+   "sha256": "d081b55662bb407372def7c3fbd22cd163be6d2369a390b323d6d5872328fa1f"
+  },
+  {
    "id": "com.port.fluidity",
    "name": "Fluidity",
    "version": "1.4",
