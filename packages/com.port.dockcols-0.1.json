@@ -1,0 +1,66 @@
+{
+ "id": "com.port.dockcols",
+ "name": "Dock Columns (no Atria, beta)",
+ "version": "0.1",
+ "author": "port",
+ "description": "Sets the dock's grid to N columns directly, so 5 icons lay out in 5 columns instead of stacking - without Atria. Pair with Dock Capacity. BETA: hooks live layout; enable only when you can force-restart if needed.",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable (beta - can respring)",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "columns",
+   "title": "Dock columns",
+   "kind": "slider",
+   "default": 5,
+   "min": 4,
+   "max": 7,
+   "step": 1
+  },
+  {
+   "key": "padLeft",
+   "title": "Padding left (negative = wider)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "padRight",
+   "title": "Padding right (negative = wider)",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "padTop",
+   "title": "Padding top",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "key": "padBottom",
+   "title": "Padding bottom",
+   "kind": "slider",
+   "default": 0,
+   "min": -60,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "BETA / no Atria. Sets the dock grid columns itself, so 5 icons spread into 5 columns without Atria's dock or its crashing editor. Turn Atria's dock OFF (or leave Atria off entirely) and keep Dock Capacity ON for the 5th slot. Enable this, set columns=5, re-inject. If a layout hook misbehaves it can respring - only enable when you can force-restart. Restores stock columns automatically if removed."
+  }
+ ],
+ "script": "// Dock Columns (no Atria, beta) - set the dock's grid columns directly, so the dock\n// lays out N columns without Atria. Fixes \"5 icons stack\" (model allows 5 but layout\n// still 4 columns). Pairs with Dock Capacity (which raises the model limit).\n// OFF by default. Experimental: hooks live layout - enable only when you can force-restart.\nfunction on() { return !!pref(\"enabled\"); }\nfunction cols() { const v = Number(pref(\"columns\")); return (v >= 4 && v <= 7) ? v : 5; }\nfunction f(k) { const v = Number(pref(k)); return isNaN(v) ? 0 : v; }\n\nlet stock = null, armed = false, busy = false;\n\nhook(\"SBIconListView\", \"layoutIconsNow\", (self, orig) => {\n  if (!on() || busy) return orig();\n  let dock = false;\n  try { dock = String(self.iconLocation()).toLowerCase().indexOf(\"dock\") >= 0; } catch (e) {}\n  if (!dock) return orig();\n  busy = true;\n  try {\n    const layout = self.layout();\n    const cfg = layout ? layout.layoutConfiguration() : null;\n    if (cfg) {\n      // remember stock columns once, and restore them if this tweak is ever removed (#99-safe)\n      if (stock === null) { try { stock = Number(cfg.numberOfPortraitColumns()); } catch (e) { stock = 4; } }\n      if (!armed) { try { whenGone(cfg, \"setNumberOfPortraitColumns:\", stock || 4); armed = true; } catch (e) {} }\n      const c = cols();\n      cfg.setNumberOfPortraitColumns_(c);\n      cfg.setNumberOfLandscapeColumns_(c);\n      // optional spread via the dock's additional insets (negative = wider)\n      try { self.setAdditionalLayoutInsets_([f(\"padTop\"), f(\"padLeft\"), f(\"padBottom\"), f(\"padRight\")]); } catch (e) {}\n    }\n  } catch (e) { log(\"DockColumns error: \" + e); }\n  busy = false;\n  return orig();   // lay out with the new column count\n});\n\nlog(\"Dock Columns (beta) armed, target \" + cols() + \" cols\");\n"
+}

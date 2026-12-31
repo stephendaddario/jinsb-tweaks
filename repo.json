@@ -33,6 +33,16 @@
    "sha256": "d3539616ac10a78d365c5c06fc627d8c5460ec855dcc48e52af94fdd693343e4"
   },
   {
+   "id": "com.port.dockcols",
+   "name": "Dock Columns (no Atria, beta)",
+   "version": "0.1",
+   "author": "port",
+   "description": "Sets the dock's grid to N columns directly, so 5 icons lay out in 5 columns instead of stacking - without Atria. Pair with Dock Capacity. BETA: hooks live layout; enable only when you can force-restart if needed.",
+   "section": "Dock",
+   "file": "packages/com.port.dockcols-0.1.json",
+   "sha256": "1ed055dd28f7e0350623e50864bfc2189f95958ee3e9fae5a84cd2cd1088416d"
+  },
+  {
    "id": "com.port.fluidity",
    "name": "Fluidity",
    "version": "1.0",
