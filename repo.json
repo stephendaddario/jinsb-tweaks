@@ -45,12 +45,12 @@
   {
    "id": "com.port.fluidity",
    "name": "Fluidity",
-   "version": "1.2",
+   "version": "1.3",
    "author": "ported from RomashkaTea",
    "description": "Live SpringBoard app open/close animation speed. 1.00 = stock.",
    "section": "Animations",
-   "file": "packages/com.port.fluidity-1.2.json",
-   "sha256": "47a53e49708a32c0dfbfbe73e37bef405a39fbca0cf8b3d1728622fa5b4d1aef",
+   "file": "packages/com.port.fluidity-1.3.json",
+   "sha256": "27d028f7296bdb9e0f37cc293a05545c5ea5e356b4532c331da63d34aa9a88c7",
    "icon": "icons/com.port.fluidity.png"
   },
   {
