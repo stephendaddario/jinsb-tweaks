@@ -1,0 +1,27 @@
+{
+ "id": "com.port.cleardock",
+ "name": "ClearDock Lite",
+ "version": "1.0",
+ "author": "port, based on ClearDock by 34306",
+ "description": "Removes the glass behind the dock without searching the whole screen every five seconds. Turn the original ClearDock off.",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "background",
+   "title": "Hide the background",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "search",
+   "title": "Hide the search text",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "Use this instead of ClearDock, not with it. For iPhones with a normal dock (not the iPhone Duo)."
+  }
+ ],
+ "script": "// ClearDock Lite v1.0 - takes the glass off the dock, without searching the screen on a timer.\n// Based on ClearDock 1.2 by 34306 (jinsb). That one walks every view in SpringBoard three times every five seconds;\n// measured on an iPhone Air it was the most expensive tweak running (10.6 s of work in 90 s).\n// Here the dock and the search pill are searched for once and kept. A new search is made only when the kept dock has\n// left its window, at most once in 30 s. SpringBoard redraws the glass through two methods, and those stay hooked.\nlet on = true, docks = [], pills = [], searched = 0;\nconst clear = () => on && !!pref(\"background\");\nconst inWindow = v => { try { return !!v.window(); } catch (e) { return false; } };\n\nfunction find() {\n  if (docks.length && docks.every(inWindow)) return;\n  if (Date.now() - searched < 30000) return;\n  searched = Date.now();\n  docks = views(\"SBDockView\"); pills = views(\"SBHSearchPillView\");\n  for (const dock of docks) { const g = dock.backgroundView(); if (g) whenGone(g, \"sbh_applyDockGlass\", 0); }\n  for (const pill of pills) { const l = pill.contentContainerView(); if (l) whenGone(l, \"setHidden:\", 0); }\n}\nfunction apply() {\n  try {\n    find();\n    for (const dock of docks) {\n      const glass = dock.backgroundView(); if (!glass) continue;\n      if (glass.sbh_hasGlass() === clear()) clear() ? glass.sbh_removeGlass() : dock._applyGlass();\n    }\n    const hidden = on && !!pref(\"search\");\n    for (const pill of pills) {\n      const label = pill.contentContainerView();\n      if (label && label.isHidden() !== hidden) label.setHidden_(hidden);\n    }\n  } catch (e) { log(\"apply: \" + e); docks = []; pills = []; }\n}\n\nif (cls(\"SBDockView\"))\n  for (const redraw of [\"_applyGlass\", \"_updateBackgroundUserInterfaceStyle\"])\n    hook(\"SBDockView\", redraw, (self, orig) => { if (!clear()) orig(); });\n\napply();\nonPrefs(apply);\nonSwitch(state => { on = state; apply(); });\nevery(30, apply);\nlog(\"ClearDock Lite v1.0 ready, \" + docks.length + \" dock, \" + pills.length + \" search pill\");\n"
+}

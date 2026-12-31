@@ -23,6 +23,16 @@
    "sha256": "0f25c8d138a2c0a94638b8ebff081420826cb2a92858cd0fb66c75508403c875"
   },
   {
+   "id": "com.port.cleardock",
+   "name": "ClearDock Lite",
+   "version": "1.0",
+   "author": "port, based on ClearDock by 34306",
+   "description": "Removes the glass behind the dock without searching the whole screen every five seconds. Turn the original ClearDock off.",
+   "section": "Dock",
+   "file": "packages/com.port.cleardock-1.0.json",
+   "sha256": "54e72d8e1d8a52d617ac3aa8907b2e2482ddf250d9248f6c66d2dfd1f66aef56"
+  },
+  {
    "id": "com.port.dock",
    "name": "Dock Capacity",
    "version": "1.1",
