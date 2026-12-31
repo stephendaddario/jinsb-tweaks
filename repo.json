@@ -10,7 +10,8 @@
    "description": "Set Atria's dock (columns, icon size, spacing, padding) from here instead of Atria's crash-prone editor. Turn Apply on, set values, re-inject.",
    "section": "Dock",
    "file": "packages/com.port.atriadock-1.2.json",
-   "sha256": "c8964d895d7b01fbf5c728665a5b11878c6c433d30f040b0434855344fcf577b"
+   "sha256": "c8964d895d7b01fbf5c728665a5b11878c6c433d30f040b0434855344fcf577b",
+   "icon": "icons/com.port.atriadock.png"
   },
   {
    "id": "com.port.batteryface",
@@ -20,7 +21,8 @@
    "description": "Recolored BatteryBuddy: bright battery, gray face (inverted). Face gray + background brightness are live sliders. Turn OFF skylo's original BatteryBuddy so only one draws.",
    "section": "Appearance",
    "file": "packages/com.port.batteryface-0.3.json",
-   "sha256": "0f25c8d138a2c0a94638b8ebff081420826cb2a92858cd0fb66c75508403c875"
+   "sha256": "0f25c8d138a2c0a94638b8ebff081420826cb2a92858cd0fb66c75508403c875",
+   "icon": "icons/com.port.batteryface.png"
   },
   {
    "id": "com.port.dockcols",
@@ -30,7 +32,8 @@
    "description": "One tweak for the dock: more icons, columns, spacing, position, no background. Replaces Dock Columns, Dock Capacity and ClearDock.",
    "section": "Dock",
    "file": "packages/com.port.dockcols-1.2.json",
-   "sha256": "bf1ae802e0fc9cf5fe635edadad4552a43913e199c9626d7df8a0bd6d1290acd"
+   "sha256": "bf1ae802e0fc9cf5fe635edadad4552a43913e199c9626d7df8a0bd6d1290acd",
+   "icon": "icons/com.port.dockcols.png"
   },
   {
    "id": "com.johndie.faceskip",
@@ -40,7 +43,8 @@
    "description": "Face ID opens the phone without a swipe. Animation speed now goes below 1 (slower than stock).",
    "section": "Lock Screen",
    "file": "packages/com.johndie.faceskip-1.0.1.json",
-   "sha256": "d081b55662bb407372def7c3fbd22cd163be6d2369a390b323d6d5872328fa1f"
+   "sha256": "d081b55662bb407372def7c3fbd22cd163be6d2369a390b323d6d5872328fa1f",
+   "icon": "icons/com.johndie.faceskip.png"
   },
   {
    "id": "com.port.fluidity",
@@ -109,7 +113,8 @@
    "section": "Display",
    "app": "com.google.ios.youtube",
    "file": "packages/com.port.yt120-1.0.json",
-   "sha256": "c33b09ebe9ff2d97d94da449480cf1daa697c0d82e43001252d06558e7cc0516"
+   "sha256": "c33b09ebe9ff2d97d94da449480cf1daa697c0d82e43001252d06558e7cc0516",
+   "icon": "icons/com.port.yt120.png"
   }
  ],
  "icon": "icon.png"
