@@ -1,0 +1,31 @@
+{
+ "id": "com.port.x120",
+ "name": "X 120Hz",
+ "version": "1.0",
+ "author": "port",
+ "description": "Force ProMotion 120Hz inside X (Twitter). Runs in the app, not SpringBoard.",
+ "section": "Display",
+ "app": "com.atebits.Tweetie2",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hz",
+   "title": "Target Hz",
+   "kind": "slider",
+   "default": 120,
+   "min": 60,
+   "max": 120,
+   "step": 10
+  },
+  {
+   "kind": "note",
+   "title": "App-scoped: runs inside X, so a bad hook can only hang X - never resprings your device. Experimental: lifts the per-app 60Hz clamp and raises frame-rate requests to the target."
+  }
+ ],
+ "script": "// X 120Hz - app-scoped ProMotion unlock. Runs inside X (com.atebits.Tweetie2), not SpringBoard.\nfunction on() { return !!pref(\"enabled\"); }\nfunction hz() { const v = Number(pref(\"hz\")); return v >= 60 && v <= 120 ? v : 120; }\n\n// 1) Lift the per-app 60fps clamp by faking the Info.plist opt-in key the compositor checks.\nhook(\"NSBundle\", \"objectForInfoDictionaryKey:\", (self, orig, key) => {\n  try { if (on() && String(key) === \"CADisableMinimumFrameDurationOnPhone\") return 1; } catch (e) {}\n  return orig(key);\n});\n\n// 2) Raise every display-link request up to the target. Range arrives as [min,max,preferred].\nhook(\"CADisplayLink\", \"setPreferredFrameRateRange:\", (self, orig, range) => {\n  if (!on()) return orig(range);\n  const h = hz();\n  orig([h, h, h]);\n});\nhook(\"CADisplayLink\", \"setPreferredFramesPerSecond:\", (self, orig, fps) => {\n  orig(on() ? hz() : fps);\n});\n\nlog(\"X120 armed at \" + hz() + \"Hz\");\n"
+}

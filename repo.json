@@ -35,6 +35,28 @@
    "file": "packages/com.port.iconround-1.1.json",
    "sha256": "2672f53a3668afd0cbf49831b9a4c359f6abf08f98818fc50b3688681be65e01",
    "icon": "icons/com.port.iconround.png"
+  },
+  {
+   "id": "com.port.safari120",
+   "name": "Safari 120Hz",
+   "version": "1.0",
+   "author": "port",
+   "description": "Force ProMotion 120Hz inside Safari. Runs in the app, not SpringBoard.",
+   "section": "Display",
+   "app": "com.apple.mobilesafari",
+   "file": "packages/com.port.safari120-1.0.json",
+   "sha256": "d3b3f3a3b32d52ada8e3e910fe06e8e7e6621a3914851bbd43917eab4528d4dd"
+  },
+  {
+   "id": "com.port.x120",
+   "name": "X 120Hz",
+   "version": "1.0",
+   "author": "port",
+   "description": "Force ProMotion 120Hz inside X (Twitter). Runs in the app, not SpringBoard.",
+   "section": "Display",
+   "app": "com.atebits.Tweetie2",
+   "file": "packages/com.port.x120-1.0.json",
+   "sha256": "9a866dcef53d68386207cff9b7975d15274065a0df60f553030fc8f90ea39ed7"
   }
  ],
  "icon": "icon.png"
