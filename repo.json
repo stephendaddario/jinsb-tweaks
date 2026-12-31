@@ -5,12 +5,12 @@
   {
    "id": "com.port.dock",
    "name": "Dock Capacity",
-   "version": "1.0",
+   "version": "1.1",
    "author": "port",
    "description": "Fits a 5th icon in the dock on iOS 27 by lifting the dock's icon cap. Atria still sets the dock width/padding/size.",
    "section": "Dock",
-   "file": "packages/com.port.dock-1.0.json",
-   "sha256": "0e65cc0df718a67f5abe8e2d94f7ebed7c587891de71896f04ebfa2ce2b6f3ff"
+   "file": "packages/com.port.dock-1.1.json",
+   "sha256": "d3539616ac10a78d365c5c06fc627d8c5460ec855dcc48e52af94fdd693343e4"
   },
   {
    "id": "com.port.fluidity",
