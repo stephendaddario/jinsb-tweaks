@@ -1,0 +1,51 @@
+{
+ "id": "com.port.dockcols",
+ "name": "Dock",
+ "version": "1.0",
+ "author": "port, glass part based on ClearDock by 34306",
+ "description": "One tweak for the dock: more icons, columns, spacing, no background. Replaces Dock Columns, Dock Capacity and ClearDock.",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "More icons in the dock",
+   "kind": "switch",
+   "default": false
+  },
+  {
+   "key": "columns",
+   "title": "Icons in the dock",
+   "kind": "slider",
+   "default": 5,
+   "min": 4,
+   "max": 7,
+   "step": 1
+  },
+  {
+   "key": "sideMargin",
+   "title": "Side margin (lower = bigger gaps between icons)",
+   "kind": "slider",
+   "default": 37,
+   "min": 0,
+   "max": 80,
+   "step": 1
+  },
+  {
+   "key": "background",
+   "title": "Hide the background",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "search",
+   "title": "Hide the search text",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "Turn off Dock Capacity, ClearDock and ClearDock Lite: this does their work. Settings apply live. Before going back to four, take the extra icon out of the dock."
+  }
+ ],
+ "script": "// Dock v1.0 - everything for the dock in one tweak: room for more icons, column count, side margin, no glass, no search text.\n// Replaces Dock Columns, Dock Capacity and ClearDock (glass part based on ClearDock 1.2 by 34306).\n// Every hooked call and every view search costs SpringBoard time, so: the columns use no hooks (the dock's grid\n// configuration and the model's grid size are changed in place), the two glass hooks only fire when SpringBoard\n// redraws the dock, and the views are searched for once and kept.\nconst STOCK_COLS = 4, STOCK_SIDE = 112 / 3;\nlet active = true, list = null, docks = [], pills = [], searched = 0, said = 0, touched = false;\nconst wantCols = () => active && !!pref(\"enabled\");\nconst cols = () => { const v = Math.round(Number(pref(\"columns\"))); return v >= 4 && v <= 7 ? v : 5; };\nconst margin = () => { const v = Number(pref(\"sideMargin\")); return v >= 0 && v <= 80 ? v : 37; };\nconst clear = () => active && !!pref(\"background\");\nconst say = (...a) => { if (said++ < 30) log(...a); };\nconst inWindow = v => { try { return !!v && !!v.window(); } catch (e) { return false; } };\n\nfunction find() {\n  if (inWindow(list) && docks.length && docks.every(inWindow)) return;\n  if (Date.now() - searched < 30000) return;            // a search walks every view: never more than one in 30 s\n  searched = Date.now(); list = null;\n  for (const v of views(\"SBDockIconListView\"))\n    if (String(v.iconLocation()) === \"SBIconLocationDock\" && inWindow(v)) { list = v; break; }\n  docks = views(\"SBDockView\").filter(inWindow); pills = views(\"SBHSearchPillView\");\n  for (const d of docks) { const g = d.backgroundView(); if (g) whenGone(g, \"sbh_applyDockGlass\", 0); }\n  for (const p of pills) { const l = p.contentContainerView(); if (l) whenGone(l, \"setHidden:\", 0); }\n}\nfunction setConfig(c, side) {                           // true if something had to change\n  const cfg = list.layout().layoutConfiguration();\n  const now = Number(cfg.numberOfPortraitColumns()), ins = cfg.portraitLayoutInsets();\n  if (now === c && Math.abs(ins[1] - side) < 0.5 && Math.abs(ins[3] - side) < 0.5) return false;\n  cfg.setNumberOfPortraitColumns_(c);\n  cfg.setPortraitLayoutInsets_([ins[0], side, ins[2], side]);\n  return true;\n}\nfunction setCapacity(c) {                               // only ever raised: lowering it could push an icon out of the dock\n  const model = list.model(), g = model.gridSize();\n  if (!g || g[1] !== 1 || g[0] >= c) return false;\n  model.setGridSize_([c, 1]);\n  const after = model.gridSize();\n  say(\"room for \" + g[0] + \" -> \" + (after ? after[0] : \"?\") + \" icons\");\n  return !!after && after[0] === c;\n}\nfunction columns() {\n  const want = wantCols(); if (!list || (!want && !touched)) return;\n  const c = want ? cols() : STOCK_COLS, side = want ? margin() : STOCK_SIDE;\n  let changed = false;\n  if (want) { try { changed = setCapacity(c); } catch (e) { say(\"capacity: \" + e); } }\n  if (setConfig(c, side)) changed = true;\n  touched = want;\n  if (!changed) return;\n  list.setIconsNeedLayout(); list.layoutIconsNow();\n  if (setConfig(c, side)) { list.setIconsNeedLayout(); list.layoutIconsNow(); }   // Atria put its own value back\n  say(\"dock set to \" + c + \" columns, side margin \" + side.toFixed(0));\n}\nfunction glass() {\n  for (const d of docks) {\n    const g = d.backgroundView(); if (!g) continue;\n    if (g.sbh_hasGlass() === clear()) clear() ? g.sbh_removeGlass() : d._applyGlass();\n  }\n  const hidden = active && !!pref(\"search\");\n  for (const p of pills) { const l = p.contentContainerView(); if (l && l.isHidden() !== hidden) l.setHidden_(hidden); }\n}\nfunction step(name, fn) { try { fn(); } catch (e) { say(name + \": \" + e); list = null; docks = []; pills = []; } }\nfunction apply() { step(\"find\", find); step(\"columns\", columns); step(\"glass\", glass); }\n\nif (cls(\"SBDockView\"))\n  for (const redraw of [\"_applyGlass\", \"_updateBackgroundUserInterfaceStyle\"])\n    hook(\"SBDockView\", redraw, (self, orig) => { if (!clear()) orig(); });\n\napply();\nonPrefs(apply);                                         // settings work live\nonSwitch(state => { active = state; apply(); });        // off = the stock dock at once, no re-inject\nevery(5, apply);                                        // a few cheap reads on the kept views\nlog(\"Dock v1.0 ready: list \" + !!list + \", \" + docks.length + \" dock, \" + pills.length + \" search pill\");\n"
+}

@@ -23,34 +23,14 @@
    "sha256": "0f25c8d138a2c0a94638b8ebff081420826cb2a92858cd0fb66c75508403c875"
   },
   {
-   "id": "com.port.cleardock",
-   "name": "ClearDock Lite",
-   "version": "1.0",
-   "author": "port, based on ClearDock by 34306",
-   "description": "Removes the glass behind the dock without searching the whole screen every five seconds. Turn the original ClearDock off.",
-   "section": "Dock",
-   "file": "packages/com.port.cleardock-1.0.json",
-   "sha256": "54e72d8e1d8a52d617ac3aa8907b2e2482ddf250d9248f6c66d2dfd1f66aef56"
-  },
-  {
-   "id": "com.port.dock",
-   "name": "Dock Capacity",
-   "version": "1.1",
-   "author": "port",
-   "description": "Fits a 5th icon in the dock on iOS 27 by lifting the dock's icon cap. Atria still sets the dock width/padding/size.",
-   "section": "Dock",
-   "file": "packages/com.port.dock-1.1.json",
-   "sha256": "d3539616ac10a78d365c5c06fc627d8c5460ec855dcc48e52af94fdd693343e4"
-  },
-  {
    "id": "com.port.dockcols",
-   "name": "Dock Columns (no Atria, beta)",
-   "version": "0.7",
-   "author": "port",
-   "description": "Set the dock column count (no Atria). iOS 26/27.",
+   "name": "Dock",
+   "version": "1.0",
+   "author": "port, glass part based on ClearDock by 34306",
+   "description": "One tweak for the dock: more icons, columns, spacing, no background. Replaces Dock Columns, Dock Capacity and ClearDock.",
    "section": "Dock",
-   "file": "packages/com.port.dockcols-0.7.json",
-   "sha256": "5e126ffc39f3ccd22e29607ae56028ff5d6119e0755e5f70d315736fe1ea6aab"
+   "file": "packages/com.port.dockcols-1.0.json",
+   "sha256": "861396739278c58397fad339edf550f2aa70a89c8ed6dd5cbd3e4ee14d72a48a"
   },
   {
    "id": "com.port.fluidity",
