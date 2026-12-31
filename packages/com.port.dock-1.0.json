@@ -1,0 +1,30 @@
+{
+ "id": "com.port.dock",
+ "name": "Dock Capacity",
+ "version": "1.0",
+ "author": "port",
+ "description": "Fits a 5th icon in the dock on iOS 27 by lifting the dock's icon cap. Atria still sets the dock width/padding/size.",
+ "section": "Dock",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "dockMax",
+   "title": "Dock icon limit",
+   "kind": "slider",
+   "default": 5,
+   "min": 4,
+   "max": 8,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "Experimental. Raises ONLY dock-sized icon lists (stock cap 4) - Home pages and folders report much higher caps and are left untouched. Pair with Atria dock columns = your target (e.g. 5). If the 5th icon still won't drop, tell me and I'll add the grid-size lever."
+  }
+ ],
+ "script": "// Dock Capacity - let a 5th icon fit in the dock on iOS 27.\n// iOS 27 native layout keeps the dock's SBIconListModel capped at 4, and Atria deliberately\n// skips this hook in native mode because on 2.2.1 it tripped the #99 layout respring.\n// 2.2.2 fixed that, so we can lift it here - scoped to the dock only.\n//\n// Scope trick (no fragile \"is this the dock\" lookup): the dock's stock maxNumberOfIcons is tiny (4);\n// Home pages report ~20+, folders ~9. We only raise lists whose stock cap is dock-sized (<= 5),\n// so Home pages and folders are never touched.\n\nlet active = true;\nfunction on() { return active && !!pref(\"enabled\"); }\nfunction target() { const v = Number(pref(\"dockMax\")); return (v >= 4 && v <= 8) ? v : 5; }\n\nhook(\"SBIconListModel\", \"maxNumberOfIcons\", (self, orig) => {\n  const o = orig();\n  if (!on()) return o;\n  return (o > 0 && o <= 5) ? Math.max(o, target()) : o;\n});\n\nonSwitch(state => { active = state; });\nlog(\"Dock Capacity armed (target \" + target() + \")\");\n"
+}
