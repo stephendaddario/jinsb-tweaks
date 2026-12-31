@@ -35,22 +35,22 @@
   {
    "id": "com.port.dockcols",
    "name": "Dock Columns (no Atria, beta)",
-   "version": "0.4",
+   "version": "0.5",
    "author": "port",
-   "description": "Sets the dock's grid to N columns directly, so 5 icons lay out in 5 columns instead of stacking - without Atria. Pair with Dock Capacity. BETA: hooks live layout; enable only when you can force-restart if needed.",
+   "description": "Set the dock column count (no Atria). iOS 26/27.",
    "section": "Dock",
-   "file": "packages/com.port.dockcols-0.4.json",
-   "sha256": "789faca8cb8628af543c49dc6e080726faa81280a48d6c4c13f0e60871631017"
+   "file": "packages/com.port.dockcols-0.5.json",
+   "sha256": "e2cbe98e5795aaddda624e3a84c14ba131997a24230a793db657a293c041390b"
   },
   {
    "id": "com.port.fluidity",
    "name": "Fluidity",
-   "version": "1.1",
+   "version": "1.2",
    "author": "ported from RomashkaTea",
    "description": "Live SpringBoard app open/close animation speed. 1.00 = stock.",
    "section": "Animations",
-   "file": "packages/com.port.fluidity-1.1.json",
-   "sha256": "f86b5c55ddbc989a4edd0c7b15a3deded19e751c66191a3e49487be0b2b747af",
+   "file": "packages/com.port.fluidity-1.2.json",
+   "sha256": "47a53e49708a32c0dfbfbe73e37bef405a39fbca0cf8b3d1728622fa5b4d1aef",
    "icon": "icons/com.port.fluidity.png"
   },
   {

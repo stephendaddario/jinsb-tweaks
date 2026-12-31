@@ -1,0 +1,45 @@
+{
+ "id": "com.port.fluidity",
+ "name": "Fluidity",
+ "version": "1.2",
+ "author": "ported from RomashkaTea",
+ "description": "Live SpringBoard app open/close animation speed. 1.00 = stock.",
+ "section": "Animations",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "openSpeed",
+   "title": "Open speed",
+   "kind": "slider",
+   "default": 0.7,
+   "min": 0.15,
+   "max": 3,
+   "step": 0.05
+  },
+  {
+   "key": "closeSpeed",
+   "title": "Close speed",
+   "kind": "slider",
+   "default": 0.7,
+   "min": 0.15,
+   "max": 3,
+   "step": 0.05
+  },
+  {
+   "key": "syncHome",
+   "title": "Sync Home Screen & wallpaper",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "kind": "note",
+   "title": "1.00 = stock. Lower = slower/smoother, higher = faster. Takes effect live, no respring."
+  }
+ ],
+ "script": "// Fluidity (jinsb port) — scales SpringBoard's app open/close animation spring \"response\".\n// Ported from Fluidity by RomashkaTea (GPL-3.0). jinsb already runs inside SpringBoard, so this\n// needs NONE of Fluidity's kernel R/W or RemoteCall machinery (that exists only to reach\n// SpringBoard from outside): it mutates [SBAppSwitcherDomain rootSettings].animationSettings in place.\n//\n// Mechanism: each named sub-setting has a spring \".response\" (period). response_new = stock / speed.\n//   speed > 1  -> smaller response -> faster/snappier\n//   speed < 1  -> larger response  -> slower/smoother\n// Baseline (stock) response per key is captured once, so repeated applies stay absolute.\n\nconst OPEN = [\n  \"homeGestureCenterRowZoomUpSettings\", \"homeGestureEdgeRowZoomUpSettings\", \"zoomUpSettings\",\n  \"genieFullScreenCenterRowZoomUpSettings\", \"genieFullScreenEdgeRowZoomUpSettings\",\n  \"genieWindowedZoomUpSettings\", \"centerZoomSettings\", \"launchAppFromSwitcherSettings\", \"iconFadeInSettings\",\n];\nconst CLOSE = [\n  \"homeGestureBottomRowZoomDownLayoutSettings\", \"homeGestureBottomRowZoomDownPositionSettings\", \"homeGestureBottomRowZoomDownScaleSettings\",\n  \"homeGestureTopRowZoomDownLayoutSettings\", \"homeGestureTopRowZoomDownPositionSettings\", \"homeGestureTopRowZoomDownScaleSettings\",\n  \"homeGestureSmallWidgetZoomDownLayoutSettings\", \"homeGestureSmallWidgetZoomDownPositionSettings\", \"homeGestureSmallWidgetZoomDownScaleSettings\",\n  \"homeGestureMediumWidgetZoomDownLayoutSettings\", \"homeGestureMediumWidgetZoomDownPositionSettings\", \"homeGestureMediumWidgetZoomDownScaleSettings\",\n  \"homeGestureLargeWidgetZoomDownLayoutSettings\", \"homeGestureLargeWidgetZoomDownPositionSettings\", \"homeGestureLargeWidgetZoomDownScaleSettings\",\n  \"iconZoomDownSettings\", \"switcherToHomeSettings\", \"switcherZoomDownIconFadeOutSettings\",\n];\nconst HOME = [\n  \"homeScreenScaleSettings\", \"homeScreenOpacitySettings\", \"wallpaperScaleSettings\", \"floatingDockIconFadeSettings\",\n];\n\nfunction clamp(x) { x = Number(x); if (!(x > 0)) return 1.0; if (x < 0.15) return 0.15; if (x > 3.0) return 3.0; return x; }\n\nconst baseline = {};   // \"key.response\" -> stock response value\n\nfunction animSettings() {\n  const dom = cls(\"SBAppSwitcherDomain\");\n  if (!dom) { log(\"no SBAppSwitcherDomain class\"); return null; }\n  const root = dom.rootSettings();\n  if (!root) { log(\"rootSettings nil\"); return null; }\n  const a = root.valueForKey_(\"animationSettings\");\n  if (!a) { log(\"animationSettings nil\"); return null; }\n  return a;\n}\n\nfunction scaleGroup(anim, keys, speed) {\n  for (const key of keys) {\n    const kp = key + \".response\";\n    let stock;\n    if (kp in baseline) {\n      stock = baseline[kp];\n    } else {\n      try { stock = anim.valueForKeyPath_(kp); }\n      catch (e) { continue; }                 // key not present on this build\n      if (typeof stock !== \"number\" || !(stock > 0)) continue;\n      baseline[kp] = stock;\n    }\n    try { anim.setValue_forKeyPath_(stock / speed, kp); } catch (e) {}\n  }\n}\n\nfunction apply() {\n  const anim = animSettings();\n  if (!anim) return;\n  const on = active && !!pref(\"enabled\");\n  const open = on ? clamp(pref(\"openSpeed\")) : 1.0;\n  const close = on ? clamp(pref(\"closeSpeed\")) : 1.0;\n  const home = on && !!pref(\"syncHome\") ? (open + close) * 0.5 : 1.0;\n  scaleGroup(anim, OPEN, open);\n  scaleGroup(anim, CLOSE, close);\n  scaleGroup(anim, HOME, home);\n  log(\"applied open=\" + open.toFixed(2) + \" close=\" + close.toFixed(2) + \" home=\" + home.toFixed(2) +\n      \" (\" + Object.keys(baseline).length + \" keys)\");\n}\n\nlet active = true;\napply();\nonPrefs(apply);\nonSwitch(state => { active = state; apply(); });\n"
+}
