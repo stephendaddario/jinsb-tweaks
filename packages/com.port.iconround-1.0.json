@@ -1,0 +1,30 @@
+{
+ "id": "com.port.iconround",
+ "name": "IconRound",
+ "version": "1.0",
+ "author": "you",
+ "description": "Custom home-screen icon corner radius (0 = square).",
+ "section": "Home Screen",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "radius",
+   "title": "Corner radius",
+   "kind": "slider",
+   "default": 14,
+   "min": 0,
+   "max": 60,
+   "step": 1
+  },
+  {
+   "kind": "note",
+   "title": "Stock squircle is ~14. 0 = square corners, higher = rounder/circular. Re-rounds new icons every few seconds."
+  }
+ ],
+ "script": "// IconRound — custom home-screen icon corner radius.\n// Grounded in Atria's iOS 27 SBIconView header: -[SBIconView iconImageCornerRadius] is the\n// canonical corner-radius accessor, and -[SBIconView _updateIconImageViewAnimated:] re-renders\n// the icon image from it. We override the getter and force a refresh. No private guessing.\n\nlet active = true;\n\n// Override the radius the icon image masks to. Disabled -> stock (orig()).\nhook(\"SBIconView\", \"iconImageCornerRadius\", (self, orig) =>\n  (active && !!pref(\"enabled\")) ? Number(pref(\"radius\")) : orig());\n\nfunction refresh() {\n  for (const v of views(\"SBIconView\")) {\n    try { v._updateIconImageViewAnimated_(false); } catch (e) {}\n  }\n}\n\nrefresh();\nonPrefs(refresh);\nonSwitch(state => { active = state; refresh(); });\nevery(3, refresh);   // catch icons added later (new pages, folders, library)\n"
+}

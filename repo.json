@@ -1,0 +1,37 @@
+{
+ "name": "My Tweaks",
+ "description": "Private jinsb tweaks.",
+ "packages": [
+  {
+   "id": "com.port.fluidity",
+   "name": "Fluidity",
+   "version": "1.0",
+   "author": "ported from RomashkaTea",
+   "description": "Live SpringBoard app open/close animation speed. 1.00 = stock.",
+   "section": "Animations",
+   "file": "packages/com.port.fluidity-1.0.json",
+   "sha256": "98c097e1455c10204d3e1f49a0c1e933f12731f0d911bd1d8c1d770b988b019c"
+  },
+  {
+   "id": "com.port.force120",
+   "name": "Force120",
+   "version": "1.0",
+   "author": "you",
+   "description": "Raise capped animation frame-rate requests up to ProMotion (120Hz).",
+   "section": "Display",
+   "only": "bar",
+   "file": "packages/com.port.force120-1.0.json",
+   "sha256": "aa06362d35e4b999cac83085d2862083bb30be02e447bb592916e9f054e4e37b"
+  },
+  {
+   "id": "com.port.iconround",
+   "name": "IconRound",
+   "version": "1.0",
+   "author": "you",
+   "description": "Custom home-screen icon corner radius (0 = square).",
+   "section": "Home Screen",
+   "file": "packages/com.port.iconround-1.0.json",
+   "sha256": "7bcef70af38f96ddedd624e1b0355f555016dba59bba624ef2d423be9898292a"
+  }
+ ]
+}

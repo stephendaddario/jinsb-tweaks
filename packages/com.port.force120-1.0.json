@@ -1,0 +1,31 @@
+{
+ "id": "com.port.force120",
+ "name": "Force120",
+ "version": "1.0",
+ "author": "you",
+ "description": "Raise capped animation frame-rate requests up to ProMotion (120Hz).",
+ "section": "Display",
+ "only": "bar",
+ "prefs": [
+  {
+   "key": "enabled",
+   "title": "Enable",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "hz",
+   "title": "Target Hz",
+   "kind": "slider",
+   "default": 120,
+   "min": 60,
+   "max": 120,
+   "step": 10
+  },
+  {
+   "kind": "note",
+   "title": "Forces CADisplayLink frame-rate requests up to the target. Helps where something asks for <120 (scroll, some animations); it cannot exceed the panel's real max, and won't fix lag that isn't a frame cap."
+  }
+ ],
+ "script": "// Force120 — raise capped frame-rate requests toward ProMotion.\n// Uses the PUBLIC CADisplayLink frame-rate APIs (no private selector guessing):\n//   -[CADisplayLink setPreferredFrameRateRange:]  (CAFrameRateRange = {min,max,preferred})\n//   -[CADisplayLink setPreferredFramesPerSecond:]  (legacy int)\n// We intercept both and clamp the request UP to the target. The system still caps at the\n// panel's real max, so this only unlocks headroom; it never overdrives the display.\n\nlet active = true;\nfunction on() { return active && !!pref(\"enabled\"); }\nfunction hz() { const v = Number(pref(\"hz\")); return v >= 60 && v <= 120 ? v : 120; }\n\n// CAFrameRateRange arrives as [minimum, maximum, preferred].\nhook(\"CADisplayLink\", \"setPreferredFrameRateRange:\", (self, orig, range) => {\n  if (!on()) return orig(range);\n  const h = hz();\n  orig([h, h, h]);\n});\n\nhook(\"CADisplayLink\", \"setPreferredFramesPerSecond:\", (self, orig, fps) => {\n  orig(on() ? hz() : fps);\n});\n\nonSwitch(state => { active = state; });\nlog(\"Force120 armed\");\n"
+}
