@@ -25,12 +25,12 @@
   {
    "id": "com.port.dockcols",
    "name": "Dock",
-   "version": "1.1",
+   "version": "1.2",
    "author": "port, glass part based on ClearDock by 34306",
-   "description": "One tweak for the dock: more icons, columns, spacing, no background. Replaces Dock Columns, Dock Capacity and ClearDock.",
+   "description": "One tweak for the dock: more icons, columns, spacing, position, no background. Replaces Dock Columns, Dock Capacity and ClearDock.",
    "section": "Dock",
-   "file": "packages/com.port.dockcols-1.1.json",
-   "sha256": "ce86460396e5808506c88d04c2ff07cc44c1226195a140b23c5d7051847436c7"
+   "file": "packages/com.port.dockcols-1.2.json",
+   "sha256": "bf1ae802e0fc9cf5fe635edadad4552a43913e199c9626d7df8a0bd6d1290acd"
   },
   {
    "id": "com.port.fluidity",
