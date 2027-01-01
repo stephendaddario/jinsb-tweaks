@@ -70,17 +70,6 @@
    "icon": "icons/com.port.force120.png"
   },
   {
-   "id": "com.port.iconround",
-   "name": "IconRound",
-   "version": "1.2",
-   "author": "you",
-   "description": "Custom home-screen icon corner radius (0 = square). Hook-free, layer-based.",
-   "section": "Home Screen",
-   "file": "packages/com.port.iconround-1.2.json",
-   "sha256": "0df9bb89e33f9a90415f6c422fb39c0564cd6ae12d0e2279b1a6c2c5a54f7d25",
-   "icon": "icons/com.port.iconround.png"
-  },
-  {
    "id": "com.port.safari120",
    "name": "Safari 120Hz",
    "version": "1.3",
