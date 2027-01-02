@@ -108,12 +108,12 @@
   {
    "id": "com.port.ipaddock",
    "name": "iPad Dock",
-   "version": "0.1",
+   "version": "0.2",
    "author": "port of Cyanide's iPad Dock (Banana / hxhlb, AGPL-3.0)",
    "description": "The iPad's floating dock on iPhone. Experimental.",
    "section": "Dock",
-   "file": "packages/com.port.ipaddock-0.1.json",
-   "sha256": "c6debeb8a7903bff871356d9f0128c0138fec0819b777a5a941a91a9f0bb66e8"
+   "file": "packages/com.port.ipaddock-0.2.json",
+   "sha256": "3ab2577c55df16395dcba1f460d7628dceac23dc7524f9348d2c3c9e3823afce"
   }
  ],
  "icon": "icon.png"
